@@ -1,0 +1,187 @@
+<<<<<<< import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+  StyleSheet,
+} from "react-native";
+=======
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+>>>>>>> imports_addition
+
+<<<<<<<   return (
+    <View style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back" size={26} color="#fff" />
+        </TouchableOpacity>
+        <Ionicons
+          name={isGroup ? "people-circle-outline" : "person-circle-outline"}
+          size={40}
+          color="#fff"
+          style={{ marginLeft: 10 }}
+        />
+        <Text style={styles.headerTitle}>
+          {chatUser?.name ?? chatUser?.pseudo}
+        </Text>
+      </View>
+
+      {/* Messages */}
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.messagesList}
+        renderItem={({ item }) => {
+          const isMe = item.sender === user.uid;
+          return (
+            <View
+              style={[
+                styles.messageWrapper,
+                isMe ? styles.myMessageWrapper : styles.theirMessageWrapper,
+              ]}
+            >
+              {!isMe && (
+                <Ionicons
+                  name="person-circle-outline"
+                  size={26}
+                  color={PINK.dark}
+                  style={{ marginRight: 5 }}
+                />
+              )}
+              <View
+                style={[
+                  styles.messageBubble,
+                  isMe ? styles.myBubble : styles.theirBubble,
+                ]}
+              >
+                <Text style={styles.messageText}>{item.text}</Text>
+              </View>
+            </View>
+          );
+        }}
+      />
+
+      {/* Input */}
+      <View style={styles.inputContainer}>
+        <TextInput
+          placeholder="Type a message..."
+          placeholderTextColor={PINK.textDark}
+          value={newMessage}
+          onChangeText={setNewMessage}
+          style={styles.input}
+        />
+        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+          <Ionicons name="send" size={22} color="#fff" />
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+=======
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 60}
+    >
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Ionicons name="arrow-back" size={26} color="#fff" />
+        </TouchableOpacity>
+        <Ionicons
+          name={isGroup ? "people-circle-outline" : "person-circle-outline"}
+          size={40}
+          color="#fff"
+          style={{ marginLeft: 10 }}
+        />
+        <Text style={styles.headerTitle}>
+          {chatUser?.name ?? chatUser?.pseudo}
+        </Text>
+      </View>
+
+      {/* Messages */}
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.messagesList}
+        renderItem={({ item }) => {
+          const isMe = item.sender === user.uid;
+          return (
+            <View
+              style={[
+                styles.messageWrapper,
+                isMe ? styles.myMessageWrapper : styles.theirMessageWrapper,
+              ]}
+            >
+              {!isMe && (
+                <Ionicons
+                  name="person-circle-outline"
+                  size={26}
+                  color={PINK.dark}
+                  style={{ marginRight: 5 }}
+                />
+              )}
+              <View
+                style={[
+                  styles.messageBubble,
+                  isMe ? styles.myBubble : styles.theirBubble,
+                ]}
+              >
+                <Text style={styles.messageText}>{item.text}</Text>
+              </View>
+            </View>
+          );
+        }}
+      />
+
+      {/* Input */}
+      <View style={styles.inputContainer}>
+        <TextInput
+          placeholder="Type a message..."
+          placeholderTextColor={PINK.textDark}
+          value={newMessage}
+          onChangeText={setNewMessage}
+          style={styles.input}
+        />
+        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+          <Ionicons name="send" size={22} color="#fff" />
+        </TouchableOpacity>
+      </View>
+    </KeyboardAvoidingView>
+  );
+>>>>>>> use_keyboardAvoidingView
+
+<<<<<<<   inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 10,
+    backgroundColor: PINK.light,
+    borderTopWidth: 1,
+    borderColor: PINK.primary,
+    position: "absolute",
+    bottom: 0,
+  },
+=======
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 10,
+    backgroundColor: PINK.light,
+    borderTopWidth: 1,
+    borderColor: PINK.primary,
+    // Removed position absolute and bottom 0 for KeyboardAvoidingView handling
+  },
+>>>>>>> inputContainer_style
